@@ -8,6 +8,18 @@ A Neovim plugin that helps a developer understand how one feature works in a cod
 One persisted investigation of one feature, owning one Flow graph and its history.
 _Avoid_: Research session, analysis, scan
 
+**Feature description**:
+The user's text naming the feature a Deep dive investigates; given when the dive starts.
+_Avoid_: Brief, prompt, query, task
+
+**Entry point**:
+An optional hint, one file and line range or symbol, on where to start reading. Steers the dive; not necessarily the first Step of the Flow graph.
+_Avoid_: Start step, seed, root
+
+**Consistency check**:
+A manually run test that repeats a Deep dive on the same code with the same Feature description and Entry point, and measures how similar the resulting Flow graphs are.
+_Avoid_: Determinism test, regression test
+
 **Flow graph**:
 The graph of Steps connected by Flow edges that explains how a feature's data moves. A Deep dive has one root Flow graph, and each Composite step holds a child Flow graph one level down. A Flow graph may span several repositories.
 _Avoid_: Diagram, map, call graph
