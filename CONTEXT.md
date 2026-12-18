@@ -76,6 +76,10 @@ _Avoid_: Edit, version, update
 A suggestion, raised by the agent while answering a question or by the user, that the Flow graph is wrong or incomplete at a given Step, with the reason. It changes nothing until the user accepts it, which starts a Fix run.
 _Avoid_: Flag, issue, report
 
+**Agent run**:
+One invocation of the agent, in one role (building a stage, criticising it, a Fix run, or answering a question). Queued when the concurrency limit is reached.
+_Avoid_: Job, task, process
+
 **Fix run**:
 A scoped agent run, started from an accepted Revision proposal, that investigates the code and produces a Pending revision changing as little as possible.
 _Avoid_: Re-dive, refresh, rebuild
