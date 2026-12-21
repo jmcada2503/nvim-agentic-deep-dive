@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--json-schema",
+    "<schema>",
+    "--tools",
+    "Read,Grep,Glob",
+    "--allowedTools",
+    "Read,Grep,Glob",
+    "--permission-mode",
+    "dontAsk",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "user"
+  ],
+  "exit_code": 0,
+  "note": "hand-written; re-record with DEEPDIVE_RECORD",
+  "signal": 0
+}
