@@ -1,0 +1,141 @@
+{
+  "status": "done",
+  "steps": [
+    {
+      "id": "validate-request",
+      "title": "Validate the order request",
+      "summary": "The orders route parses the request body into a PlaceOrderInput and rejects it with 400 when it is malformed.",
+      "group": "orders-service",
+      "kind": "action",
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/routes/orders.ts",
+        "start_line": 9,
+        "end_line": 12,
+        "symbol": "parsePlaceOrder",
+        "snippet": "  const input = parsePlaceOrder(req.body);"
+      }
+    },
+    {
+      "id": "create-pending-order",
+      "title": "Create the pending order",
+      "summary": "Prices the lines, checks and reserves stock, then inserts the order as pending.",
+      "group": "orders-service",
+      "kind": "action",
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/orders/placeOrder.ts",
+        "start_line": 23,
+        "end_line": 37,
+        "symbol": "createPendingOrder",
+        "snippet": "export async function createPendingOrder(input: PlaceOrderInput): Promise<CreateResult> {"
+      }
+    },
+    {
+      "id": "charge-approved",
+      "title": "Charge approved?",
+      "summary": "Charges the customer with retries and branches on the billing result.",
+      "group": "orders-service",
+      "kind": "decision",
+      "condition": "charge.status === \"approved\"",
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/orders/placeOrder.ts",
+        "start_line": 16,
+        "end_line": 20,
+        "symbol": "chargeWithRetry",
+        "snippet": "  const charge = await chargeWithRetry(created.order, input.paymentToken);"
+      }
+    },
+    {
+      "id": "confirm-order",
+      "title": "Confirm the order",
+      "summary": "Marks the order confirmed, publishes OrderPlaced and answers 201.",
+      "group": "orders-service",
+      "kind": "action",
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/orders/placeOrder.ts",
+        "start_line": 39,
+        "end_line": 43,
+        "symbol": "confirmOrder",
+        "snippet": "async function confirmOrder(order: Order, charge: ChargeResult): Promise<PlaceOrderResult> {"
+      }
+    },
+    {
+      "id": "fail-order",
+      "title": "Fail the order",
+      "summary": "Marks the order failed with the decline reason and answers 402.",
+      "group": "orders-service",
+      "kind": "action",
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/orders/placeOrder.ts",
+        "start_line": 45,
+        "end_line": 49,
+        "symbol": "failOrder",
+        "snippet": "async function failOrder(order: Order, charge: ChargeResult): Promise<PlaceOrderResult> {"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "validate-request", "to": "create-pending-order", "shape": "PlaceOrderInput" },
+    { "from": "create-pending-order", "to": "charge-approved", "shape": "Order" },
+    { "from": "charge-approved", "to": "confirm-order", "shape": "ChargeResult", "when": "approved" },
+    { "from": "charge-approved", "to": "fail-order", "shape": "ChargeResult", "when": "declined or error" }
+  ],
+  "shapes": [
+    {
+      "id": "PlaceOrderInput",
+      "name": "PlaceOrderInput",
+      "fields": [
+        { "name": "email", "type": "string" },
+        { "name": "address", "type": "string" },
+        { "name": "paymentToken", "type": "string" },
+        { "name": "items", "type": "{ sku, quantity }[]" }
+      ],
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/orders/types.ts",
+        "start_line": 1,
+        "end_line": 6,
+        "symbol": "PlaceOrderInput",
+        "snippet": "export interface PlaceOrderInput {"
+      }
+    },
+    {
+      "id": "Order",
+      "name": "Order",
+      "fields": [
+        { "name": "id", "type": "string" },
+        { "name": "status", "type": "pending | confirmed | failed" },
+        { "name": "total", "type": "number" }
+      ],
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/orders/types.ts",
+        "start_line": 14,
+        "end_line": 21,
+        "symbol": "Order",
+        "snippet": "export interface Order {"
+      }
+    },
+    {
+      "id": "ChargeResult",
+      "name": "ChargeResult",
+      "fields": [
+        { "name": "status", "type": "approved | declined | error" },
+        { "name": "chargeId", "type": "string?" },
+        { "name": "declineReason", "type": "string?" }
+      ],
+      "anchor": {
+        "repo": "orders-service",
+        "path": "src/payments/billingClient.ts",
+        "start_line": 9,
+        "end_line": 14,
+        "symbol": "ChargeResult",
+        "snippet": "export interface ChargeResult {"
+      }
+    }
+  ]
+}
