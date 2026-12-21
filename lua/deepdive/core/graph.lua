@@ -7,9 +7,9 @@ M.SCHEMA_VERSION = 1
 ---@field steps deepdive.Step[] in declaration order
 ---@field edges deepdive.FlowEdge[]
 ---@field shapes deepdive.DataShape[]
----@field private by_id table<string, deepdive.Step>
----@field private shape_by_id table<string, deepdive.DataShape>
----@field private index table<string, integer> declaration index per Step id
+---@field package by_id table<string, deepdive.Step>
+---@field package shape_by_id table<string, deepdive.DataShape>
+---@field package index table<string, integer> declaration index per Step id
 local Graph = {}
 Graph.__index = Graph
 
@@ -25,6 +25,12 @@ function M.new(data)
     shape_by_id = {},
     index = {},
   }, Graph)
+  self:reindex()
+  return self
+end
+
+---@package
+function Graph:reindex()
   for i, s in ipairs(self.steps) do
     self.by_id[s.id] = s
     self.index[s.id] = i
@@ -32,7 +38,6 @@ function M.new(data)
   for _, sh in ipairs(self.shapes) do
     self.shape_by_id[sh.id] = sh
   end
-  return self
 end
 
 ---@param id string

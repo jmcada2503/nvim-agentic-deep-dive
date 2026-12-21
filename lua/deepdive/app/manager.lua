@@ -54,7 +54,7 @@ end
 ---@return deepdive.Dive|nil
 ---@return deepdive.Err|nil
 function Manager:open(id)
-  local d = self.dives[id]
+  local d = self.dives[id] ---@type deepdive.Dive|nil
   if not d then
     local e
     d, e = dive.load(self.ctx, id)

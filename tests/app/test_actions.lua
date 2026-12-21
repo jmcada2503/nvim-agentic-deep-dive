@@ -41,4 +41,13 @@ T['contexts without keys are empty'] = function()
   eq(registry():keymaps('prompt'), {})
 end
 
+T['commands maps command names to the actions declaring one'] = function()
+  local r = registry()
+  r:define({ id = 'toggle', desc = 'Toggle', keys = {}, command = '' })
+  r:define({ id = 'new', desc = 'New', keys = {}, command = 'new' })
+  local cmds = r:commands()
+  eq(vim.tbl_keys(cmds), vim.tbl_keys({ [''] = 1, new = 1 }))
+  eq(cmds.new.id, 'new')
+end
+
 return T

@@ -3,7 +3,7 @@ MINI_TEST_REF ?= v0.19.0
 LUACOV_REF ?= v0.17.0
 RUN = $(NVIM) --headless --noplugin -u scripts/minimal_init.lua
 
-.PHONY: deps test test-file coverage lint fmt
+.PHONY: deps test test-file coverage lint lint-style lint-luacheck lint-types fmt
 
 deps:
 	@[ -d deps/mini.test ] || git -c advice.detachedHead=false clone -q --depth 1 --branch $(MINI_TEST_REF) https://github.com/nvim-mini/mini.test deps/mini.test
@@ -21,11 +21,19 @@ coverage: deps
 	LUA_PATH='deps/luacov/src/?.lua;;' $(NVIM) -l deps/luacov/src/bin/luacov
 	tail -n 20 luacov.report.out
 
-lint:
+LUALS ?= lua-language-server
+
+lint: lint-style lint-luacheck lint-types
+
+lint-style:
 	stylua --check lua plugin tests scripts
+
+lint-luacheck:
 	luacheck lua plugin tests scripts
+
+lint-types:
 	VIMRUNTIME=$$($(NVIM) --clean --headless -c 'lua io.write(vim.env.VIMRUNTIME)' -c q) \
-		lua-language-server --check lua --checklevel=Warning --configpath=$(CURDIR)/.luarc.json
+		$(LUALS) --check lua --checklevel=Warning --configpath=$(CURDIR)/.luarc.json
 
 fmt:
 	stylua lua plugin tests scripts

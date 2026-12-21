@@ -16,6 +16,7 @@ local RANK = { debug = 1, info = 2, warn = 3, error = 4 }
 ---@return deepdive.Log
 function M.new(path, level, now)
   now = now or os.time
+  ---@type table<string, any>
   local logger = { path = path }
   for name, rank in pairs(RANK) do
     logger[name] = function(fmt, ...)

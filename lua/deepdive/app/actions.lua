@@ -6,6 +6,8 @@ local M = {}
 ---@field id string
 ---@field desc string
 ---@field keys table<string, string[]> default keys per context ('graph', 'pane', 'prompt', ...)
+---@field command? string `:DeepDive` subcommand name ('' for the bare command)
+---@field complete? fun(rt: table): string[] argument completion for the subcommand
 ---@field run? fun(ctx: table)
 ---@field available? fun(ctx: table): boolean
 
@@ -36,6 +38,18 @@ end
 ---@return deepdive.Action|nil
 function Actions:get(id)
   return self.by_id[id]
+end
+
+--- Actions that declare a `:DeepDive` subcommand, by command name.
+---@return table<string, deepdive.Action>
+function Actions:commands()
+  local out = {}
+  for _, a in ipairs(self.list) do
+    if a.command then
+      out[a.command] = a
+    end
+  end
+  return out
 end
 
 --- Keymaps of one context in definition order. `overrides[id]` replaces an action's keys

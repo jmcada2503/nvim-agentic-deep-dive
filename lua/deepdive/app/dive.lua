@@ -132,7 +132,7 @@ function Dive:persist()
     ok, e = self.ctx.store:save_graph(self:id(), self._graph:to_data())
   end
   if not ok then
-    self.ctx.log.error('persist %s: %s', self:id(), e.msg)
+    self.ctx.log.error('persist %s: %s', self:id(), e and e.msg or '?')
     self.ctx.notify(
       'Deep dive: could not save ' .. self:id() .. ' (see :DeepDive log)',
       vim.log.levels.ERROR
