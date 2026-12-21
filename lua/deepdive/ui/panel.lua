@@ -87,10 +87,9 @@ function Panel:open()
   end
   self.editor = vim.api.nvim_get_current_win()
   self:ensure_buf()
-  vim.cmd('botright vsplit')
+  vim.cmd(('botright %dvsplit'):format(self.rt.ctx.config.panel.width))
   self.win = vim.api.nvim_get_current_win()
   vim.api.nvim_win_set_buf(self.win, self.buf)
-  vim.api.nvim_win_set_width(self.win, self.rt.ctx.config.panel.width)
   local wo = vim.wo[self.win]
   wo.number, wo.relativenumber, wo.signcolumn = false, false, 'no'
   wo.wrap, wo.cursorline, wo.winfixwidth = false, true, true
