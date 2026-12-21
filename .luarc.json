@@ -1,0 +1,7 @@
+{
+  "runtime.version": "LuaJIT",
+  "workspace.library": ["$VIMRUNTIME/lua", "${3rd}/luv/library"],
+  "workspace.ignoreDir": ["deps", "tests/fixtures"],
+  "workspace.checkThirdParty": false,
+  "diagnostics.globals": ["vim", "MiniTest"]
+}
